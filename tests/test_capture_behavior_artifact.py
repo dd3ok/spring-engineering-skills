@@ -7,11 +7,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import capture_behavior_artifact  # noqa: E402
+import capture_behavior_artifact
 
 
 class CaptureBehaviorArtifactTests(unittest.TestCase):
@@ -133,9 +132,8 @@ class CaptureBehaviorArtifactTests(unittest.TestCase):
                 capture_behavior_artifact.os,
                 "walk",
                 side_effect=fail_walk,
-            ) as walk:
-                with self.assertRaisesRegex(ValueError, "could not be inspected"):
-                    capture_behavior_artifact.tree_files(root)
+            ) as walk, self.assertRaisesRegex(ValueError, "could not be inspected"):
+                capture_behavior_artifact.tree_files(root)
 
             self.assertTrue(walk.call_args.kwargs["topdown"])
             self.assertFalse(walk.call_args.kwargs["followlinks"])

@@ -7,11 +7,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import check_spring_cloud_policy  # noqa: E402
+import check_spring_cloud_policy
 
 
 class CheckSpringCloudPolicyTests(unittest.TestCase):
@@ -42,9 +41,8 @@ class CheckSpringCloudPolicyTests(unittest.TestCase):
             check_spring_cloud_policy.subprocess,
             "run",
             side_effect=subprocess.TimeoutExpired(cmd="worker", timeout=0.01),
-        ) as run:
-            with self.assertRaises(TimeoutError):
-                check_spring_cloud_policy.fetch_with_deadline("https://spring.io/projects/spring-cloud/", 0.01)
+        ) as run, self.assertRaises(TimeoutError):
+            check_spring_cloud_policy.fetch_with_deadline("https://spring.io/projects/spring-cloud/", 0.01)
         self.assertEqual(run.call_args.kwargs["timeout"], 0.01)
 
     def test_html_text_is_bounded_and_normalized(self) -> None:

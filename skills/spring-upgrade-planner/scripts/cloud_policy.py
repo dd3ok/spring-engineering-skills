@@ -6,7 +6,6 @@ import re
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-
 POLICY_PATH = Path(__file__).resolve().parents[1] / "references" / "spring-cloud-compatibility-policy.json"
 POLICY_FIELDS = {"schema_version", "checked_on", "max_age_days", "source_locator", "rows"}
 ROW_FIELDS = {"train", "source_text", "boot_lines"}

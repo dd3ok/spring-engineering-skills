@@ -9,7 +9,6 @@ from pathlib import Path
 
 from skill_utils import is_link_or_junction
 
-
 SCHEMA_VERSION = "spring-behavior-artifact/1"
 CASE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 MAX_FILES = 5_000

@@ -43,7 +43,7 @@ Use this deterministic, additive load order:
 | Version-specific Spring AI, Batch, Modulith, GraphQL/gRPC, Authorization Server, Session, HATEOAS, LDAP | `version-specialized` | `references/specialized-sources.md` |
 | Version-specific JVM, performance, testing, Kubernetes, or background research | `version-operations` | `references/operations-sources.md` |
 
-Use dependency IDs and runtime terms as routing hints for the table. Treat Spring Shell as an active, version-specific CLI surface. Treat Spring Web Flow as an active, version-specific project surface. Treat only projects currently listed under "Projects in the Attic" on the official Spring projects page as legacy migration concerns.
+Use dependency IDs and runtime terms as routing hints for the table. Treat Spring Shell as an active, version-specific CLI surface. Treat Spring Web Flow as an active, version-specific project surface. Verify legacy status against the Spring Attic archive before giving migration-only guidance.
 
 ## Ownership Gate
 

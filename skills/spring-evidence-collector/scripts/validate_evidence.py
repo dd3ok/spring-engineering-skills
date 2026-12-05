@@ -9,7 +9,6 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-
 CERTAINTY = {"resolved", "effective", "declared", "inferred"}
 SIGNAL_KINDS = {"config.key", "code.signal", "test.signal", "deployment.signal"}
 TOP_LEVEL_FIELDS = {"schema_version", "repository", "collection", "projects", "facts", "conflicts", "gaps", "redaction", "excluded", "deployment_paths"}

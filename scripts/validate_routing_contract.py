@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 import re
-from skill_utils import ROOT, skill_directories
 
+from skill_utils import ROOT, skill_directories
 
 CASES_PATH = ROOT / "evals" / "routing-cases.json"
 REVIEW_POLICY_PATH = ROOT / "evals" / "review-routing-policy.json"
@@ -13,7 +13,7 @@ ACTIVATION_CHANNELS = {"semantic", "explicit-name", "none"}
 def load_cases() -> list[dict[str, object]]:
     data = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     if not isinstance(data, list):
-        raise ValueError("routing-cases.json must contain a JSON array")
+        raise ValueError("routing-cases.json must contain a JSON array")  # noqa: TRY004 -- malformed input document
     return data
 
 

@@ -8,11 +8,10 @@ import unittest
 from collections.abc import Callable
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_routing_contract  # noqa: E402
+import validate_routing_contract
 
 
 class RoutingContractTests(unittest.TestCase):

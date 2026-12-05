@@ -15,7 +15,6 @@ from urllib.parse import urlsplit
 from check_links import PinnedHTTPSConnection, resolved_addresses
 from skill_utils import is_link_or_junction
 
-
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_PATH = (
     ROOT

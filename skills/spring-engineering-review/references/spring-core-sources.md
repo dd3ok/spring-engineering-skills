@@ -18,7 +18,7 @@ Checked on: 2026-07-12. Use this map for discovery, then cite the exact versione
 - Release highlights by Spring Boot version: https://spring.io/projects/release-highlights
 - Spring Boot generation compatibility and support: https://spring.io/projects/generations
 - Spring security advisories: https://spring.io/security
-- Projects in the Attic list: https://spring.io/projects/#projects-in-the-attic
+- Verify archived Spring Cloud Contract status at https://github.com/spring-attic/spring-cloud-contract.
 
 ## Spring Boot
 

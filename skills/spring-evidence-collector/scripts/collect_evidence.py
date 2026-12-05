@@ -6,11 +6,11 @@ import json
 import os
 import re
 import sys
-import tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import tomllib
 
 SCHEMA_VERSION = "spring-evidence/1"
 EXCLUDED_DIRECTORIES = {
@@ -666,7 +666,7 @@ def collect(root: Path, max_files: int, max_file_bytes: int) -> dict[str, Any]:
             parse_version_catalog(
                 path, root, text, facts, gaps, project_id_for_path(path, root, project_roots)
             )
-        elif suffix in CONFIG_SUFFIXES and (name.startswith("application") or name.startswith("bootstrap")):
+        elif suffix in CONFIG_SUFFIXES and name.startswith(("application", "bootstrap")):
             for key, line in config_keys(path, text):
                 add_fact(facts, kind="config.key", name=key, value="present", certainty="declared",
                          project_id=project_id_for_path(path, root, project_roots), path=label, line=line)

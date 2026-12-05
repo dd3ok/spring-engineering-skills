@@ -14,7 +14,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-
 ROOT = Path(__file__).resolve().parents[1]
 BARE_URL = re.compile(r"https?://[^\s<`]+")
 RUNTIME_PATH = re.compile(r"`((?:references|scripts|assets)/[^`]+)`")
@@ -45,9 +44,8 @@ def resolved_addresses(url: str, allow_private: bool = False) -> tuple[str, int,
     if not addresses:
         raise ValueError("host did not resolve")
     blocked = sorted(address for address in addresses if not ipaddress.ip_address(address.split("%", 1)[0]).is_global)
-    if blocked:
-        if not allow_private:
-            raise ValueError("private, local, reserved, or non-global address blocked: " + ", ".join(blocked))
+    if blocked and not allow_private:
+        raise ValueError("private, local, reserved, or non-global address blocked: " + ", ".join(blocked))
     return parsed.hostname, port, tuple(sorted(addresses))
 
 
@@ -71,7 +69,7 @@ class PinnedHTTPSConnection(http.client.HTTPSConnection):
 
 
 def markdown_files() -> list[Path]:
-    files = list(sorted(ROOT.glob("README*.md")))
+    files = sorted(ROOT.glob("README*.md"))
     files.extend(sorted((ROOT / "docs").glob("**/*.md")))
     files.extend(sorted((ROOT / "evals").glob("**/*.md")))
     files.extend(sorted((ROOT / "skills").glob("*/SKILL.md")))

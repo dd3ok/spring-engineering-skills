@@ -9,7 +9,6 @@ from urllib.parse import urlsplit
 
 from skill_utils import ROOT
 
-
 URL_PATTERN = re.compile(r"https?://[^\s)>]+")
 CHECKED_PATTERN = re.compile(r"(?m)^Checked on: (\d{4}-\d{2}-\d{2})\.")
 FIXED_VERSION_PATTERN = re.compile(

@@ -5,11 +5,10 @@ import sys
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from skill_utils import parse_frontmatter  # noqa: E402
+from skill_utils import parse_frontmatter
 
 
 class ApplicationDeveloperTests(unittest.TestCase):

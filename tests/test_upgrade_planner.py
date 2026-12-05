@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import copy
-import importlib.util
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -12,7 +12,6 @@ import unittest
 from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
-
 
 ROOT = Path(__file__).resolve().parents[1]
 UPGRADE_SCRIPTS = ROOT / "skills" / "spring-upgrade-planner" / "scripts"

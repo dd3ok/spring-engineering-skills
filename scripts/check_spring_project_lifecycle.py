@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import re
 from datetime import UTC, date, datetime
@@ -11,7 +12,6 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from check_spring_cloud_policy import fetch_with_deadline
 from skill_utils import ROOT, is_link_or_junction
 from validate_source_policy import has_exact_case
-
 
 CATALOG_PATH = ROOT / "evals" / "spring-project-lifecycle.json"
 TOP_LEVEL_FIELDS = {
@@ -311,7 +311,30 @@ def load_catalog(
     return catalog if isinstance(catalog, dict) else {}, errors
 
 
-def page_errors(catalog: dict[str, object], payload: bytes) -> list[str]:
+def archived_contract_url(timeout: float) -> str:
+    """Verify the Spring Attic repository independently of the active project index."""
+    repository = "spring-attic/spring-cloud-contract"
+    url = f"https://github.com/{repository}"
+    connection = http.client.HTTPSConnection("api.github.com", timeout=timeout)
+    try:
+        connection.request("GET", f"/repos/{repository}", headers={"User-Agent": "spring-project-lifecycle"})
+        response = connection.getresponse()
+        if response.status != 200:
+            raise OSError(f"Spring Attic repository lookup returned HTTP {response.status}")
+        payload = response.read(65_537)
+    finally:
+        connection.close()
+    if len(payload) > 65_536:
+        raise ValueError("Spring Attic repository response exceeds limit")
+    record = json.loads(payload)
+    if not isinstance(record, dict) or (
+        record.get("full_name") != repository or record.get("archived") is not True or record.get("html_url") != url
+    ):
+        raise ValueError("Spring Cloud Contract is no longer verified as archived in Spring Attic")
+    return url
+
+
+def page_errors(catalog: dict[str, object], payload: bytes, *, archive_url: str | None = None) -> list[str]:
     source_locator = catalog.get("source_locator")
     attic_marker = catalog.get("attic_marker")
     claims = catalog.get("claims")
@@ -327,7 +350,7 @@ def page_errors(catalog: dict[str, object], payload: bytes) -> list[str]:
         parser.close()
     except UnicodeError as error:
         return [f"Spring projects page is not valid UTF-8: {error}"]
-    if parser.attic_boundaries != 1:
+    if parser.attic_boundaries != 1 and not (parser.attic_boundaries == 0 and archive_url):
         return ["Spring projects page Attic boundary changed or disappeared"]
     errors: list[str] = []
     for claim in claims:
@@ -347,7 +370,11 @@ def page_errors(catalog: dict[str, object], payload: bytes) -> list[str]:
             for name, locator, section in parser.entries
             if name == project_name and locator == project_locator
         ]
-        if observed != [status]:
+        if status == "attic" and parser.attic_boundaries == 0 and project_locator == archive_url:
+            if not any(name == project_name or locator == project_locator for name, locator, _ in parser.entries):
+                continue
+            errors.append(f"Archived project {project_name} also appears in the project index")
+        elif observed != [status]:
             errors.append(
                 f"Spring project lifecycle changed: {project_name} expected {status}, "
                 f"observed exact project-link sections={observed}"
@@ -367,11 +394,12 @@ def main() -> int:
     if args.online and not errors:
         try:
             payload = fetch_with_deadline(str(catalog["source_locator"]), args.timeout)
-        except (OSError, UnicodeError, ValueError) as error:
+            archive_url = archived_contract_url(args.timeout)
+        except (OSError, http.client.HTTPException, UnicodeError, ValueError) as error:
             detail = str(error).replace("Spring Cloud policy", "Spring project lifecycle")
             errors.append(f"Spring project lifecycle check is inconclusive: {detail}")
         else:
-            errors.extend(page_errors(catalog, payload))
+            errors.extend(page_errors(catalog, payload, archive_url=archive_url))
     if errors:
         for error in errors:
             print(f"ERROR: {error}")

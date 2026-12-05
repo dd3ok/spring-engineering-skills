@@ -1,17 +1,16 @@
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
-import json
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_source_policy  # noqa: E402
+import validate_source_policy
 
 
 class SourcePolicyTests(unittest.TestCase):
@@ -148,7 +147,7 @@ class SourcePolicyTests(unittest.TestCase):
             for match in validate_source_policy.URL_PATTERN.finditer(path.read_text(encoding="utf-8"))
         }
         self.assertEqual(
-            validate_source_policy.validate_source_review_register(ROOT, date(2026, 7, 14), source_urls),
+            validate_source_policy.validate_source_review_register(ROOT, datetime.now(UTC).date(), source_urls),
             [],
         )
 

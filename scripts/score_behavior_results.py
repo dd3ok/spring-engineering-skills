@@ -11,7 +11,6 @@ from capture_behavior_artifact import CASE_ID, build_manifest
 from check_spring_initializr_policy import metadata_errors
 from skill_utils import ROOT, is_link_or_junction
 
-
 DEFAULT_CASES = ROOT / "evals" / "behavior-cases.json"
 MAX_RESULTS_BYTES = 8 * 1024 * 1024
 MAX_ARTIFACT_MANIFEST_BYTES = 2 * 1024 * 1024
@@ -44,7 +43,7 @@ MIN_SKILL_MUST_PASS_RATE = 0.9
 def load_cases(path: Path = DEFAULT_CASES) -> dict[str, dict[str, object]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, list):
-        raise ValueError("behavior cases must be an array")
+        raise ValueError("behavior cases must be an array")  # noqa: TRY004 -- malformed input document
     cases: dict[str, dict[str, object]] = {}
     known_skills = {path.name for path in (ROOT / "skills").iterdir() if path.is_dir()}
     for index, item in enumerate(data):
@@ -283,7 +282,7 @@ def artifact_binding(
     fixture_path = case.get("fixture_path")
     fixture_tree_sha256 = case.get("fixture_tree_sha256")
     if not isinstance(fixture_path, str):
-        raise ValueError("repository-fixture case lacks fixture_path")
+        raise ValueError("repository-fixture case lacks fixture_path")  # noqa: TRY004 -- malformed input document
     if (
         not isinstance(fixture_tree_sha256, str)
         or SHA256.fullmatch(fixture_tree_sha256) is None

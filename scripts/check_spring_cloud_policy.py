@@ -11,14 +11,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-
 ROOT = Path(__file__).resolve().parents[1]
 UPGRADE_SCRIPTS = ROOT / "skills" / "spring-upgrade-planner" / "scripts"
 sys.path.insert(0, str(UPGRADE_SCRIPTS))
 
-from cloud_policy import POLICY_PATH, load_policy  # noqa: E402
-from check_links import PinnedHTTPSConnection, resolved_addresses  # noqa: E402
-
+from check_links import PinnedHTTPSConnection, resolved_addresses
+from cloud_policy import POLICY_PATH, load_policy
 
 MAX_BODY_BYTES = 2 * 1024 * 1024
 MAX_REDIRECTS = 5

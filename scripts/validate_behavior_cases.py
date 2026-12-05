@@ -8,7 +8,6 @@ from capture_behavior_artifact import tree_sha256
 from skill_utils import ROOT, is_link_or_junction, resolves_within, skill_directories
 from validate_source_policy import has_exact_case
 
-
 CASES_PATH = ROOT / "evals" / "behavior-cases.json"
 FIXTURES_ROOT = ROOT / "evals" / "fixtures"
 ARTIFACT_MODES = {"none", "synthetic-inline", "repository-fixture"}

@@ -6,12 +6,12 @@ import json
 import re
 import sys
 from datetime import UTC, datetime, timedelta
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 from urllib.parse import SplitResult, urlsplit
 
 from build_plan_skeleton import validate_evidence_input
 from cloud_policy import compatibility_error, load_policy
-
 
 STATUSES = {"ready", "draft", "blocked"}
 GATE_STATUSES = {"pass", "fail", "unknown", "not-applicable"}
@@ -204,7 +204,7 @@ def valid_captured_at(value: object) -> bool:
     if not isinstance(value, str) or CAPTURED_AT.fullmatch(value) is None:
         return False
     try:
-        datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+        datetime.strptime(value, "%Y-%m-%dT%H:%M:%S%z")
     except ValueError:
         return False
     return True
@@ -709,9 +709,7 @@ def validate(plan: object, base_dir: Path | None = None, *, now: datetime | None
                 expected_subject_version = target_cloud
             elif expected_subject == "java":
                 expected_subject_version = target_java
-            elif expected_subject == "maven" and target_build_tool == "maven":
-                expected_subject_version = target_build_tool_version
-            elif expected_subject == "gradle" and target_build_tool == "gradle":
+            elif expected_subject == "maven" and target_build_tool == "maven" or expected_subject == "gradle" and target_build_tool == "gradle":
                 expected_subject_version = target_build_tool_version
             elif (
                 expected_subject == "openrewrite"
@@ -907,7 +905,7 @@ def validate(plan: object, base_dir: Path | None = None, *, now: datetime | None
     if status == "ready" and hops and all(isinstance(hop, dict) for hop in hops):
         if hops[0].get("from") != current_version or hops[-1].get("to") != target_version:
             errors.append("ready hop chain does not match current and target versions")
-        for previous, following in zip(hops, hops[1:]):
+        for previous, following in pairwise(hops):
             if previous.get("to") != following.get("from"):
                 errors.append("ready hop chain is not continuous")
                 break
