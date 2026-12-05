@@ -13,7 +13,6 @@ Checked on: 2026-07-12. Use this map for discovery, then cite the exact versione
 - Spring Data JPA auditing: https://docs.spring.io/spring-data/jpa/reference/auditing.html
 - Spring Data JPA projections: https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html
 - Spring Data JPA query methods and entity graphs: https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html
-- Spring Data JDBC project page: https://spring.io/projects/spring-data-jdbc/
 - Spring Data Relational reference: https://docs.spring.io/spring-data/relational/reference/index.html
 - Spring Data JDBC reference: https://docs.spring.io/spring-data/relational/reference/jdbc.html
 - Spring Data JDBC domain-driven design: https://docs.spring.io/spring-data/relational/reference/jdbc/domain-driven-design.html
@@ -21,7 +20,6 @@ Checked on: 2026-07-12. Use this map for discovery, then cite the exact versione
 - Spring Data JDBC mapping: https://docs.spring.io/spring-data/relational/reference/jdbc/mapping.html
 - Spring Data JDBC query methods: https://docs.spring.io/spring-data/relational/reference/jdbc/query-methods.html
 - Spring Data JDBC transactionality: https://docs.spring.io/spring-data/relational/reference/jdbc/transactions.html
-- Spring Data R2DBC project page: https://spring.io/projects/spring-data-r2dbc/
 - Hibernate ORM release and support lines: https://hibernate.org/orm/releases/
 - Hibernate ORM mutable current user guide, for discovery only: https://docs.hibernate.org/orm/current/userguide/html_single/
 - Hibernate ORM mutable current migration guide, for discovery only: https://docs.hibernate.org/orm/current/migration-guide/
