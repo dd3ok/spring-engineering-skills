@@ -6,12 +6,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_skill_structure  # noqa: E402
-import skill_utils  # noqa: E402
+import skill_utils
+import validate_skill_structure
 
 
 class SkillStructureTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 {
   "schema_version": "spring-project-lifecycle/1",
   "source_locator": "https://spring.io/projects/",
-  "reviewed_on": "2026-07-13",
+  "reviewed_on": "2026-12-05",
   "review_every_days": 30,
   "attic_marker": "Projects in the Attic",
   "claims": [
@@ -40,7 +40,7 @@
     {
       "id": "spring-cloud-contract-attic",
       "project_name": "Spring Cloud Contract",
-      "project_locator": "https://github.com/spring-cloud/spring-cloud-contract",
+      "project_locator": "https://github.com/spring-attic/spring-cloud-contract",
       "status": "attic",
       "consumers": [
         {

@@ -8,7 +8,6 @@ from pathlib import Path
 
 from skill_utils import ROOT, skill_directories
 
-
 DEFAULT_CASES = ROOT / "evals" / "routing-cases.json"
 MAX_RESULTS_BYTES = 8 * 1024 * 1024
 RESULT_FIELDS = {
@@ -25,12 +24,12 @@ MAX_MISSED_ACTIVATION_RATE = 0.1
 def load_cases(path: Path) -> list[dict[str, object]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, list):
-        raise ValueError("routing cases must be a JSON array")
+        raise ValueError("routing cases must be a JSON array")  # noqa: TRY004 -- malformed input document
     cases: list[dict[str, object]] = []
     seen: set[str] = set()
     for index, item in enumerate(data):
         if not isinstance(item, dict):
-            raise ValueError(f"routing case {index} must be an object")
+            raise ValueError(f"routing case {index} must be an object")  # noqa: TRY004 -- malformed input document
         case_id = item.get("id")
         prompt = item.get("prompt")
         expected = item.get("expected_skill")
@@ -88,7 +87,7 @@ def load_results(path: Path) -> list[dict[str, object]]:
         except json.JSONDecodeError as error:
             raise ValueError(f"routing result line {line_number} is invalid JSON: {error.msg}") from None
         if not isinstance(item, dict):
-            raise ValueError(f"routing result line {line_number} must be an object")
+            raise ValueError(f"routing result line {line_number} must be an object")  # noqa: TRY004 -- malformed input document
         unknown = set(item) - RESULT_FIELDS
         if unknown:
             raise ValueError(

@@ -4,9 +4,16 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from skill_utils import NAME_PATTERN, ROOT, SKILLS_ROOT, is_link_or_junction, parse_frontmatter, resolves_within, skill_directories
+from skill_utils import (
+    NAME_PATTERN,
+    ROOT,
+    SKILLS_ROOT,
+    is_link_or_junction,
+    parse_frontmatter,
+    resolves_within,
+    skill_directories,
+)
 from validate_source_policy import validate_source_policy
-
 
 FORBIDDEN_VENDOR_PATHS = (
     ".agents",
@@ -57,14 +64,14 @@ def _resource_tokens(text: str) -> tuple[set[str], set[str]]:
     rooted: set[str] = set()
     for link in links:
         clean = unquote(link.split("#", 1)[0])
-        normalized = clean[2:] if clean.startswith("./") else clean
+        normalized = clean.removeprefix("./")
         resource_markers = tuple(f"{directory}/" for directory in RUNTIME_DIRECTORIES)
         if normalized.startswith(resource_markers) or UNSAFE_LINK_RESOURCE_PATTERN.match(clean):
             rooted.add(normalized)
     for value in inline:
         for match in COMMAND_RESOURCE_PATTERN.finditer(value):
             clean = unquote(match.group(1).split("#", 1)[0].rstrip(".,;:"))
-            rooted.add(clean[2:] if clean.startswith("./") else clean)
+            rooted.add(clean.removeprefix("./"))
     bare = {
         value.strip()
         for value in inline

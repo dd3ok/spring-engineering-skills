@@ -39,7 +39,6 @@ Checked on: 2026-07-13. Use this map for discovery, then cite the exact versione
 - Spring for GraphQL reference: https://docs.spring.io/spring-graphql/reference/index.html
 - GraphQL Java documentation: https://www.graphql-java.com/documentation/getting-started
 - Spring Boot gRPC: https://docs.spring.io/spring-boot/reference/io/grpc.html
-- Spring Authorization Server project page: https://spring.io/projects/spring-authorization-server/
 - Spring Authorization Server reference: https://docs.spring.io/spring-authorization-server/reference/
 - Spring Security authorization-server reference for Spring Security 7+: https://docs.spring.io/spring-security/reference/servlet/oauth2/authorization-server/index.html
 - Spring Session project page: https://spring.io/projects/spring-session/

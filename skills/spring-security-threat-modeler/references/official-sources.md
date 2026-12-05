@@ -18,4 +18,4 @@ Checked on: 2026-07-12. Spring documentation is normative for framework behavior
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) — verifiable application-security requirements.
 - [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) — threat-model workflow and documentation.
 - [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) — destination allowlists and DNS/IP validation caveats.
-- [NIST Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final) — secure development practices and evidence.
+- [NIST Secure Software Development Framework](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) — secure development practices and evidence.

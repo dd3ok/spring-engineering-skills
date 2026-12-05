@@ -1,17 +1,16 @@
 from __future__ import annotations
 
-import sys
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_behavior_cases  # noqa: E402
+import validate_behavior_cases
 
 
 class BehaviorCaseTests(unittest.TestCase):

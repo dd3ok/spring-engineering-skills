@@ -8,12 +8,11 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 UPGRADE_SCRIPTS = ROOT / "skills" / "spring-upgrade-planner" / "scripts"
 sys.path.insert(0, str(UPGRADE_SCRIPTS))
 
-import cloud_policy  # noqa: E402
+import cloud_policy
 
 
 class SpringCloudPolicyTests(unittest.TestCase):

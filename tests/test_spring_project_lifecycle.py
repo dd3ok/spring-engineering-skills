@@ -7,11 +7,10 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import check_spring_project_lifecycle  # noqa: E402
+import check_spring_project_lifecycle
 
 
 class SpringProjectLifecycleTests(unittest.TestCase):
@@ -59,7 +58,7 @@ class SpringProjectLifecycleTests(unittest.TestCase):
         attic_html = (
             self.attic_card(
                 "Spring Cloud Contract",
-                "https://github.com/spring-cloud/spring-cloud-contract",
+                "https://github.com/spring-attic/spring-cloud-contract",
             )
             if attic is None
             else attic
@@ -83,7 +82,7 @@ class SpringProjectLifecycleTests(unittest.TestCase):
     def test_catalog_and_consumer_markers_are_valid(self) -> None:
         self.assertEqual(
             check_spring_project_lifecycle.catalog_errors(
-                self.catalog, ROOT, today=date(2026, 7, 13)
+                self.catalog, ROOT, today=date.fromisoformat(self.catalog["reviewed_on"])
             ),
             [],
         )
@@ -96,12 +95,24 @@ class SpringProjectLifecycleTests(unittest.TestCase):
     def test_moved_project_reports_lifecycle_drift(self) -> None:
         attic = self.attic_card("Spring Web Flow", "/projects/spring-webflow") + self.attic_card(
             "Spring Cloud Contract",
-            "https://github.com/spring-cloud/spring-cloud-contract",
+            "https://github.com/spring-attic/spring-cloud-contract",
         )
         shell = self.active_card(name="Spring Shell", locator="/projects/spring-shell")
         payload = self.page(active=shell, attic=attic)
         errors = check_spring_project_lifecycle.page_errors(self.catalog, payload)
         self.assertTrue(any("Spring Web Flow expected active" in error for error in errors))
+
+    def test_active_index_and_separate_attic_evidence(self) -> None:
+        page = self.page(attic="", include_heading=False)
+        archive_url = "https://github.com/spring-attic/spring-cloud-contract"
+        self.assertEqual(check_spring_project_lifecycle.page_errors(self.catalog, page, archive_url=archive_url), [])
+        self.assertTrue(check_spring_project_lifecycle.page_errors(self.catalog, page, archive_url="wrong"))
+        contradictory = self.page(
+            active=self.active_card() + self.active_card(name="Spring Cloud Contract", locator=archive_url),
+            attic="", include_heading=False,
+        )
+        errors = check_spring_project_lifecycle.page_errors(self.catalog, contradictory, archive_url=archive_url)
+        self.assertTrue(any("also appears" in error for error in errors))
 
     def test_missing_attic_boundary_is_rejected(self) -> None:
         errors = check_spring_project_lifecycle.page_errors(

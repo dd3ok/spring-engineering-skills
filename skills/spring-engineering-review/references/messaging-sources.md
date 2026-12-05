@@ -26,8 +26,7 @@ Checked on: 2026-07-12. Use this map for discovery, then cite the exact deployed
 - RabbitMQ flow control: https://www.rabbitmq.com/docs/flow-control
 - RabbitMQ TLS: https://www.rabbitmq.com/docs/ssl
 - RabbitMQ authentication and authorization: https://www.rabbitmq.com/docs/access-control
-- Spring for Apache Pulsar project page: https://spring.io/projects/spring-pulsar/
-- Spring for Apache Pulsar stable reference: https://docs.spring.io/spring-pulsar/docs/current/reference/index.html
+- Spring for Apache Pulsar stable reference: https://docs.spring.io/spring-pulsar/reference/
 - Apache Pulsar documentation index: https://pulsar.apache.org/docs/
 - Apache Pulsar 4.1 security overview: https://pulsar.apache.org/docs/4.1.x/security-overview/
 - Apache Pulsar 4.1 TLS transport: https://pulsar.apache.org/docs/4.1.x/security-tls-transport/

@@ -6,7 +6,7 @@
       "sources": ["https://docs.spring.io/spring-boot/system-requirements.html"],
       "consumers": ["skills/spring-upgrade-planner/references/upgrade-playbook.md", "skills/spring-engineering-review/references/migration-rules.md"],
       "review_scope": ["Java range", "build-tool ranges", "Framework minimum", "GraalVM baseline"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 30
     },
     {
@@ -14,7 +14,7 @@
       "sources": ["https://spring.io/projects/spring-cloud/"],
       "consumers": ["skills/spring-upgrade-planner/references/spring-cloud-compatibility-policy.json"],
       "review_scope": ["release train", "Boot generation", "minimum service release"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 30
     },
     {
@@ -22,7 +22,7 @@
       "sources": ["https://spring.io/support-policy"],
       "consumers": ["skills/spring-upgrade-planner/references/upgrade-playbook.md"],
       "review_scope": ["support timelines", "open-source support policy"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 45
     },
     {
@@ -30,7 +30,7 @@
       "sources": ["https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide"],
       "consumers": ["skills/spring-engineering-review/references/migration-rules.md", "skills/spring-upgrade-planner/references/upgrade-playbook.md"],
       "review_scope": ["module and starter split", "removed features", "Jackson 3", "test infrastructure"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 60
     },
     {
@@ -38,7 +38,7 @@
       "sources": ["https://docs.spring.io/spring-ai/reference/api/mcp/mcp-security.html"],
       "consumers": ["skills/spring-engineering-review/references/spring-ai-rules.md"],
       "review_scope": ["module maturity", "server stack", "client mode"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 60
     },
     {
@@ -46,7 +46,7 @@
       "sources": ["https://docs.spring.io/spring-framework/reference/languages/kotlin/requirements.html"],
       "consumers": ["skills/spring-engineering-review/references/architecture-operations-rules.md", "skills/spring-upgrade-planner/references/upgrade-playbook.md"],
       "review_scope": ["Kotlin baseline", "reflection", "compiler plugins"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 90
     },
     {
@@ -54,7 +54,7 @@
       "sources": ["https://docs.spring.io/spring-batch/reference/job/configuring-repository.html", "https://github.com/spring-projects/spring-batch/wiki/Spring-Batch-6.0-Migration-Guide"],
       "consumers": ["skills/spring-engineering-review/references/spring-batch-rules.md"],
       "review_scope": ["default repository", "restartability", "concurrency", "migration changes"],
-      "reviewed_on": "2026-07-12",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 90
     },
     {
@@ -67,10 +67,10 @@
     },
     {
       "id": "spring-project-lifecycle",
-      "sources": ["https://spring.io/projects/"],
+      "sources": ["https://spring.io/projects/", "https://github.com/spring-attic/spring-cloud-contract"],
       "consumers": ["evals/spring-project-lifecycle.json", "skills/spring-engineering-review/SKILL.md", "skills/spring-engineering-review/references/specialized-sources.md", "skills/spring-test-gap-planner/references/official-sources.md"],
-      "review_scope": ["active project listing", "Projects in the Attic classification", "consumer claim markers"],
-      "reviewed_on": "2026-07-13",
+      "review_scope": ["active project listing", "Spring Attic repository archive status", "consumer claim markers"],
+      "reviewed_on": "2026-12-05",
       "review_every_days": 30
     },
     {
@@ -78,7 +78,7 @@
       "sources": ["https://start.spring.io/metadata/client", "https://docs.spring.io/initializr/docs/current/reference/html/", "https://docs.spring.io/initializr/docs/current/api/io/spring/initializr/web/controller/ProjectMetadataController.html"],
       "consumers": ["scripts/check_spring_initializr_policy.py", "skills/spring-application-developer/references/greenfield-baseline-policy.json", "skills/spring-application-developer/references/implementation-playbook.md"],
       "review_scope": ["metadata media type", "defaults", "project type build tags", "platform version fields"],
-      "reviewed_on": "2026-07-14",
+      "reviewed_on": "2026-12-05",
       "review_every_days": 30
     }
   ]

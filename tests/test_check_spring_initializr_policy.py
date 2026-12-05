@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -10,11 +10,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import check_spring_initializr_policy as initializr  # noqa: E402
+import check_spring_initializr_policy as initializr
 
 
 def capability(default: str, *values: str) -> dict[str, object]:
@@ -140,13 +139,12 @@ class CheckSpringInitializrPolicyTests(unittest.TestCase):
             initializr.subprocess,
             "run",
             side_effect=subprocess.TimeoutExpired(cmd="worker", timeout=0.01),
-        ) as run:
-            with self.assertRaises(TimeoutError):
-                initializr.fetch_with_deadline(
-                    "https://start.spring.io/metadata/client",
-                    initializr.EXPECTED_ACCEPT,
-                    0.01,
-                )
+        ) as run, self.assertRaises(TimeoutError):
+            initializr.fetch_with_deadline(
+                "https://start.spring.io/metadata/client",
+                initializr.EXPECTED_ACCEPT,
+                0.01,
+            )
         self.assertEqual(run.call_args.kwargs["timeout"], 0.01)
 
     def test_evaluation_source_is_content_addressed_and_never_overwritten(self) -> None:

@@ -20,6 +20,7 @@
     "kotlinlang.org",
     "maven.apache.org",
     "openjdk.org",
+    "nvlpubs.nist.gov",
     "opentelemetry.io",
     "owasp.org",
     "projectreactor.io",
@@ -43,6 +44,7 @@
   "github_owners": {
     "async-profiler": "official-project",
     "brettwooldridge": "official-project",
+    "spring-attic": "official-project",
     "spring-cloud": "official-project",
     "spring-projects": "official-project"
   }

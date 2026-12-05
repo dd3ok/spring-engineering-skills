@@ -7,11 +7,10 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_all  # noqa: E402
+import validate_all
 
 
 class ValidateAllTests(unittest.TestCase):

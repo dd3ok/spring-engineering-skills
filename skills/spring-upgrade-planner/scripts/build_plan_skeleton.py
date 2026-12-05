@@ -6,9 +6,9 @@ import json
 import re
 import sys
 from datetime import UTC, datetime
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 from typing import Any
-
 
 PRECEDENCE = {"resolved": 4, "effective": 3, "declared": 2, "inferred": 1}
 FACT_FIELDS = {"id", "project_id", "kind", "name", "value", "certainty", "source", "declaration_role", "scope", "catalog_source"}
@@ -401,7 +401,7 @@ def build(
             "rationale": "Confirm this transition against every skipped release note and migration guide.",
             "source_ids": sorted(source_ids), "changes": [], "verification": [], "rollback": [],
         }
-        for index, (source, destination) in enumerate(zip(points, points[1:]))
+        for index, (source, destination) in enumerate(pairwise(points))
     ]
     return {
         "schema_version": "spring-upgrade-plan/2",
